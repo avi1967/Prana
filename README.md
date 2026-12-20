@@ -212,6 +212,8 @@ RoadSafetyHackathon/
 
 ---
 
-## 10. Submission Materials
+## 10. Materials
 
-- **Google Drive Folder (Source Code, Demo Video, Idea Document & PPT):** [Open Submission Folder](https://drive.google.com/drive/folders/1Eb2XZrPmq-DskbNZhEUL6XkTB5t2WENT?usp=drive_link)
+- Demo Video : https://drive.google.com/drive/folders/1WqKc9dRjL0rK6YXG5MjjvvjcWVOQVxLc?usp=sharing
+- Source Code : https://drive.google.com/drive/folders/1Eb2XZrPmq-DskbNZhEUL6XkTB5t2WENT?usp=sharing
+
