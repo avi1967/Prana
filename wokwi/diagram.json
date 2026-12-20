@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "author": "Green Wave Hackathon Team",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led_ns_r",
+      "top": 15.6,
+      "left": -351.4,
+      "attrs": { "color": "red", "label": "NS_RED" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ns_y",
+      "top": 15.6,
+      "left": -293.8,
+      "attrs": { "color": "yellow", "label": "NS_YEL" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ns_g",
+      "top": 15.6,
+      "left": -236.2,
+      "attrs": { "color": "green", "label": "NS_GRN" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ew_r",
+      "top": 120,
+      "left": -140,
+      "attrs": { "color": "red", "label": "EW_RED" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ew_y",
+      "top": 120,
+      "left": -100,
+      "attrs": { "color": "yellow", "label": "EW_YEL" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_ew_g",
+      "top": 120,
+      "left": -60,
+      "attrs": { "color": "green", "label": "EW_GRN" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_vms",
+      "top": -110,
+      "left": 140,
+      "attrs": { "color": "blue", "label": "VMS_ALERT" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_siren",
+      "top": 121.4,
+      "left": 144,
+      "attrs": { "color": "green", "label": "SIREN_TRIG" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -45,
+      "left": -140,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -45,
+      "left": -100,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": -45,
+      "left": -60,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 60,
+      "left": -140,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r5",
+      "top": 60,
+      "left": -100,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r6",
+      "top": 60,
+      "left": -60,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r7",
+      "top": -45,
+      "left": 140,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:25", "r1:2", "red", [ "h-20" ] ],
+    [ "r1:1", "led_ns_r:A", "red", [] ],
+    [ "led_ns_r:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:26", "r2:2", "yellow", [ "h-25" ] ],
+    [ "r2:1", "led_ns_y:A", "yellow", [] ],
+    [ "led_ns_y:C", "esp:GND.1", "black", [] ],
+    [ "esp:27", "r3:2", "green", [ "h-30" ] ],
+    [ "r3:1", "led_ns_g:A", "green", [] ],
+    [ "led_ns_g:C", "esp:GND.1", "black", [] ],
+    [ "esp:14", "r4:2", "red", [ "h-20" ] ],
+    [ "r4:1", "led_ew_r:A", "red", [] ],
+    [ "led_ew_r:C", "esp:GND.1", "black", [] ],
+    [ "esp:12", "r5:2", "yellow", [ "h-25" ] ],
+    [ "r5:1", "led_ew_y:A", "yellow", [] ],
+    [ "led_ew_y:C", "esp:GND.1", "black", [] ],
+    [ "esp:13", "r6:2", "green", [ "h-30" ] ],
+    [ "r6:1", "led_ew_g:A", "green", [] ],
+    [ "led_ew_g:C", "esp:GND.1", "black", [] ],
+    [ "esp:18", "r7:2", "blue", [ "h20" ] ],
+    [ "r7:1", "led_vms:A", "blue", [] ],
+    [ "led_vms:C", "esp:GND.2", "black", [] ],
+    [ "esp:4", "btn_siren:1.l", "green", [ "h20" ] ],
+    [ "btn_siren:2.l", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
