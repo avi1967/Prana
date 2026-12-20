@@ -1,0 +1,331 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #090c10;
+    background-image:
+      radial-gradient(ellipse 65% 40% at 12% -5%, rgba(0, 229, 160, 0.08), transparent 65%),
+      radial-gradient(ellipse 55% 35% at 92% 0%, rgba(56, 189, 248, 0.07), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 50% 105%, rgba(255, 176, 32, 0.04), transparent 70%);
+    background-attachment: fixed;
+    color: #f4f4f5;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* =========================================================================
+   LIGHT MODE — High-contrast daylight palette for bright rooms & projectors
+   ========================================================================= */
+html.light,
+html.light body {
+  background-color: #f2f6fb;
+  background-image:
+    radial-gradient(ellipse 60% 35% at 8% 0%, rgba(16, 185, 129, 0.09), transparent 65%),
+    radial-gradient(ellipse 55% 35% at 92% 0%, rgba(14, 165, 233, 0.09), transparent 65%);
+  color: #0f172a;
+}
+
+/* Remap dark surfaces cleanly */
+html.light .bg-ops-bg,
+html.light .bg-ops-bg\/95 {
+  background-color: rgba(248, 250, 252, 0.94) !important;
+}
+html.light .bg-ops-surface,
+html.light .bg-ops-surface\/95,
+html.light .bg-ops-surface\/80 {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+html.light .bg-ops-raised {
+  background-color: #f1f5f9 !important;
+}
+html.light .bg-\[\#0a0e14\],
+html.light .bg-\[\#0a0e14\]\/90,
+html.light .bg-\[\#080b0f\] {
+  background-color: #eef3f8 !important;
+}
+html.light .bg-\[\#090c10\]\/92 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+}
+html.light .bg-\[\#062016\],
+html.light .from-\[\#062319\] {
+  background-color: #ecfdf5 !important;
+  background-image: linear-gradient(to bottom right, #dcfce7, #ffffff) !important;
+}
+html.light .from-\[\#241906\],
+html.light .bg-\[\#201607\] {
+  background-color: #fffbeb !important;
+  background-image: linear-gradient(to bottom right, #fef3c7, #ffffff) !important;
+}
+html.light .bg-\[\#230b0b\],
+html.light .bg-\[\#1f0a0a\],
+html.light .bg-\[\#260b0b\] {
+  background-color: #fef2f2 !important;
+}
+html.light .bg-\[\#171104\]\/95 {
+  background-color: rgba(255, 251, 235, 0.96) !important;
+}
+html.light .bg-slate-800 {
+  background-color: #e2e8f0 !important;
+}
+html.light .bg-slate-700 {
+  background-color: #cbd5e1 !important;
+}
+html.light .bg-slate-700\/40,
+html.light .bg-slate-700\/60 {
+  background-color: #e2e8f0 !important;
+}
+
+/* Remap borders */
+html.light .border-ops-line {
+  border-color: #dbe4ef !important;
+}
+html.light .border-ops-lineStrong {
+  border-color: #c2cfde !important;
+}
+html.light .divide-ops-line > :not([hidden]) ~ :not([hidden]) {
+  border-color: #dbe4ef !important;
+}
+
+/* Remap high-contrast ink text */
+html.light .text-white,
+html.light .text-slate-100,
+html.light .text-zinc-100 {
+  color: #0f172a !important;
+}
+html.light .text-slate-200,
+html.light .text-zinc-200 {
+  color: #1e293b !important;
+}
+html.light .text-slate-300,
+html.light .text-zinc-300 {
+  color: #334155 !important;
+}
+html.light .text-slate-400,
+html.light .text-zinc-400 {
+  color: #475569 !important;
+}
+html.light .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Deepen semantic accent text on white so readability pops */
+html.light .text-ops-go,
+html.light .text-emerald-100,
+html.light .text-emerald-200 {
+  color: #047857 !important;
+}
+html.light .text-ops-sky,
+html.light .text-sky-100,
+html.light .text-sky-200 {
+  color: #0369a1 !important;
+}
+html.light .text-ops-warn,
+html.light .text-amber-100,
+html.light .text-amber-200,
+html.light .text-amber-300 {
+  color: #b45309 !important;
+}
+html.light .text-ops-crit,
+html.light .text-red-100,
+html.light .text-red-200 {
+  color: #b91c1c !important;
+}
+html.light .text-indigo-100,
+html.light .text-indigo-200,
+html.light .text-indigo-300 {
+  color: #4338ca !important;
+}
+/* Keep PRANA wordmark crisp gradient in light mode */
+html.light h1.bg-clip-text {
+  background-image: linear-gradient(to right, #059669, #0284c7) !important;
+  color: transparent !important;
+}
+/* Keep primary CTA button dark text legible on bright gradient */
+html.light .text-\[\#041412\] {
+  color: #041412 !important;
+}
+
+/* Precision minimal scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0d1117;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b3340;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d4859;
+}
+html.light ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Technical coordinate grid fallback behind Leaflet */
+.leaflet-container {
+  background-color: #0b1017 !important;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+html.light .leaflet-container {
+  background-color: #eaf1f8 !important;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+}
+
+/* Navigation-Night style OSM in dark mode; crisp natural daylight OSM in light mode */
+.prana-osm-tiles {
+  filter: invert(94%) hue-rotate(180deg) brightness(92%) contrast(96%) saturate(165%);
+}
+html.light .prana-osm-tiles {
+  filter: none;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #0f141c !important;
+  color: #f4f4f5 !important;
+  border: 1px solid #2d3848 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72) !important;
+}
+.leaflet-popup-tip {
+  background: #0f141c !important;
+  border: 1px solid #2d3848 !important;
+}
+html.light .leaflet-popup-content-wrapper {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16) !important;
+}
+html.light .leaflet-popup-tip {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+}
+html.light .leaflet-popup-content div,
+html.light .leaflet-popup-content span {
+  color: #1e293b !important;
+}
+html.light .leaflet-popup-content strong {
+  color: #0f172a !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #2b3340 !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+}
+.leaflet-control-zoom a {
+  background-color: #0f141c !important;
+  color: #e2e8f0 !important;
+  border-color: #232b36 !important;
+  border-radius: 0 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+.leaflet-control-zoom a:hover {
+  background-color: #182230 !important;
+  color: #00e5a0 !important;
+}
+html.light .leaflet-control-zoom {
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1) !important;
+}
+html.light .leaflet-control-zoom a {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #e2e8f0 !important;
+}
+html.light .leaflet-control-zoom a:hover {
+  background-color: #f1f5f9 !important;
+  color: #059669 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(9, 12, 16, 0.88) !important;
+  color: #8b95a5 !important;
+  font-size: 9px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+.leaflet-control-attribution a {
+  color: #38bdf8 !important;
+}
+html.light .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #475569 !important;
+}
+html.light .leaflet-control-attribution a {
+  color: #0284c7 !important;
+}
+
+/* Signal pulse animations */
+@keyframes prana-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.prana-pulse-go::after,
+.prana-pulse-sky::after,
+.prana-pulse-warn::after,
+.prana-pulse-crit::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  animation: prana-ring 1.65s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.prana-pulse-go::after {
+  border: 1.8px solid #00e5a0;
+}
+.prana-pulse-sky::after {
+  border: 1.8px solid #38bdf8;
+}
+.prana-pulse-warn::after {
+  border: 1.8px solid #ffb020;
+}
+.prana-pulse-crit::after {
+  border: 1.8px solid #ff4545;
+}
+
+@keyframes prana-beat {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.prana-live-dot {
+  animation: prana-beat 1.5s ease-in-out infinite;
+}
