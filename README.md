@@ -1,18 +1,5 @@
 # PRANA — Adaptive Zero-Install Ambulance Emergency Corridor System
 
-**Hackathon:** IIT Madras Road Safety Innovation Challenge 2027 (CoERS / RBG Labs)  
-**Theme:** Theme 3 — *Emergency Care that Saves Crash Victims*  
-**Repository:** [MahikaNanda2006/RoadSafetyHackathon](https://github.com/MahikaNanda2006/RoadSafetyHackathon)  
-**Status:** Competition-ready Proof of Concept (Simulation Mode by default)
-
-> **IMPORTANT SAFETY & PROTOTYPE NOTICE**  
-> This application is a **hackathon simulation prototype**. It runs in `SIMULATION_MODE=true` by default and must **NEVER** be connected directly to live public traffic signal controllers without authorized municipal integration, formal safety validation, and fail-safe hardware interlocks.  
-> - External partner feeds (Google Maps, Mappls, Swiggy, Zomato, Uber, Ola) use clearly labeled **`SIMULATED_ADAPTER`** mock interfaces when credentials are absent.  
-> - Beat constable escalations use **`MOCK_POLICE_DISPATCH_ADAPTER`** — **no real police officer is contacted**.  
-> - The default public HiveMQ broker (`broker.hivemq.com:1883`) is strictly for **non-sensitive demonstration payloads** — never transmit PII or secrets over it.
-
----
-
 ## 1. Problem Statement & Target Users
 
 Emergency ambulances in dense Indian urban corridors lose critical golden-hour minutes waiting behind queued vehicles at signalized intersections and stalling inside congested choke points even when signals turn green.
@@ -141,70 +128,7 @@ RoadSafetyHackathon/
 ```
 
 ---
-
-## 6. Installation Instructions (Windows 11 / PowerShell)
-
-### Prerequisites
-- Python **3.11+** (tested on **Python 3.13.3**)
-- Node.js **20+** (tested on **Node.js v22.15.0**)
-- Internet access only if connecting to `broker.hivemq.com:1883` and loading map tiles
-
-> **PowerShell note:** On Windows machines where `npm.ps1` is blocked by execution policy, use **`npm.cmd`** instead of `npm`.
-
-### Backend Setup
-```powershell
-cd green-wave-backend
-python -m pip install -r requirements.txt
-```
-
-*(Optional)* Copy the environment template if you want to customize ports, timers, or broker settings:
-```powershell
-copy ..\.env.example .env
-```
-
-### Frontend Setup
-```powershell
-cd frontend
-npm.cmd install
-```
-
----
-
-## 7. Running the Project
-
-### Option A — Quick Launcher (Windows)
-Double-click `start-green-wave.bat` (opens Backend on `:8001` and Frontend on `:5173` in separate terminal windows).
-
-### Option B — Manual Start (Recommended for Demo)
-
-**Terminal 1 — FastAPI Backend (port 8001):**
-```powershell
-cd green-wave-backend
-python main.py
-```
-*(Or with live reload: `python -m uvicorn main:app --host 0.0.0.0 --port 8001 --reload`)*  
-Open interactive API docs at `http://127.0.0.1:8001/docs`.
-
-**Terminal 2 — Control Room Dashboard (port 5173):**
-```powershell
-cd frontend
-npm.cmd run dev
-```
-Open **`http://localhost:5173`**. Vite automatically proxies `/api` and `/ws` to `http://127.0.0.1:8001`.
-
-**Terminal 3 — Optional CLI Demo Runner:**
-```powershell
-cd green-wave-backend
-python demo_runner.py
-```
-Flags:
-- `--fast` — short 0.25s pauses for rapid verification
-- `--include-acoustic` — also demonstrates Doppler receding & low-confidence filtering
-- `--wait-normal` — waits the full `RECOVERY_DURATION_SEC` (300s default) instead of restoring `NORMAL` manually
-
----
-
-## 8. MQTT & Wokwi ESP32 Hardware Setup
+## 6. MQTT & Wokwi ESP32 Hardware Setup
 
 ### Matching MQTT Contract
 | Direction | Topic | Payload Keys |
@@ -230,7 +154,7 @@ Flags:
 
 ---
 
-## 9. Key REST & WebSocket Endpoints
+## 7. Key REST & WebSocket Endpoints
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
@@ -252,37 +176,6 @@ Flags:
 
 ---
 
-## 10. Two-Minute Live Demo Script (For Judges)
-
-1. Open the dashboard at `http://localhost:5173`. Show all 3 Navi Mumbai junctions in **`NORMAL`** state with `SIMULATION MODE` and `MQTT` status pills visible.
-2. Click **`Run Guided 5-Module Demo`** (or run `python green-wave-backend/demo_runner.py` in a terminal):
-   - **Detection & Flush:** Ambulance spawns 380 m south of `JNC-01`; `QueueFlushEngine` computes dynamic green flush duration (`28s` for 42 vehicles across 3 lanes @ 0.60 vps/lane + 4s lost time). `JNC-01` turns emerald **`FLUSH`**, and Zero-Install Hub logs simulated Navigation / Fleet / VMS payloads.
-   - **Choke-Point Escalation:** Ambulance speed drops to `4 km/h` inside the 350 m zone → red **50 m pin ring** appears on the map, nearest simulated beat constable is linked, and the alert appears under **Stalls** with `real_officer_notified: false`.
-   - **Clearance & Recovery:** Ambulance clears `JNC-01` (`≤ 25 m`) → junction transitions to amber **`RECOVERY`** with a **300s countdown** and **`+12s`** perpendicular bonus green; the stall escalation resolves automatically.
-3. Click **`Test Filter (0.50)`** to show low-confidence acoustic noise is safely filtered out, then open the **`Flush`** calculator tab to demonstrate dynamic clamping (`15s`–`90s`).
-4. *(If Wokwi is open)* Press **`SIREN_TRIG`** on the ESP32 to show live bidirectional MQTT triggering `FLUSH` on both the dashboard and LEDs.
-
----
-
-## 11. Environment Variables
-
-See [`.env.example`](.env.example) for all configuration options. No API keys are required to run the full prototype. Optional keys (`GOOGLE_MAPS_API_KEY`, `MAPPLS_API_KEY`, `SWIGGY_FLEET_WEBHOOK_URL`, `ZOMATO_FLEET_WEBHOOK_URL`, `POLICE_DISPATCH_WEBHOOK_URL`) are strictly placeholder integration hooks and stay in simulated dry-run mode until real authorized partner endpoints are implemented.
-
----
-
-## 12. Testing & Actual Verification Results
-
-### Run Automated Tests
-```powershell
-python -m pytest green-wave-backend/tests/test_green_wave.py -v
-```
-
-### Build Frontend
-```powershell
-cd frontend
-npm.cmd run build
-```
-
 ### Known Test Coverage
 - Haversine distance calculation accuracy
 - Queue-flush calculation, effective flow, and `15s`–`90s` clamping
@@ -299,7 +192,7 @@ npm.cmd run build
 
 ---
 
-## 13. Known Limitations & Production Readiness Gaps
+## 8. Known Limitations & Production Readiness Gaps
 
 - **In-memory state:** Junctions, ambulances, events, and escalation logs reset when the backend restarts (suitable for PoC; production requires Redis/PostgreSQL).
 - **Simulated traffic queues & adapters:** Queue density defaults to junction estimates unless supplied via acoustic/manual input. Live traffic APIs (Mappls/Google Maps) and gig-fleet SDKs require commercial partner contracts and credentials.
@@ -310,14 +203,7 @@ npm.cmd run build
 
 ---
 
-## 14. Deployment Notes
-
-- **Backend:** Deploy `green-wave-backend/` behind HTTPS/WSS using Gunicorn/Uvicorn workers (note: use a single worker while state is in-memory, or move state to Redis before scaling horizontally). Set `CORS_ORIGINS` to the deployed frontend origin and disable public HiveMQ in favor of a private TLS broker with authentication.
-- **Frontend:** Build static assets with `npm.cmd run build` (outputs to `frontend/dist/`) and serve via Nginx/Vercel/Netlify with `VITE_API_BASE_URL` and `VITE_WS_URL` pointing to the backend.
-
----
-
-## 15. Team & Contributions
+## 9. Team & Contributions
 
 - **System Architecture & Backend (FastAPI / Engines / MQTT):** Mahika Nanda
 - **IoT / ESP32 Wokwi Hardware & Acoustic Edge Integration:** Avisha Moghe
@@ -326,6 +212,6 @@ npm.cmd run build
 
 ---
 
-## 16. Submission Materials
+## 10. Submission Materials
 
 - **Google Drive Folder (Source Code, Demo Video, Idea Document & PPT):** [Open Submission Folder](https://drive.google.com/drive/folders/1Eb2XZrPmq-DskbNZhEUL6XkTB5t2WENT?usp=drive_link)
